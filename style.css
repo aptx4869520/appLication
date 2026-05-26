@@ -1,0 +1,290 @@
+/* 基本設定：讓寬度計算更直覺 */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "Segoe UI", sans-serif;
+  line-height: 1.8;
+  color: #1f1f1f;
+  background: #f4f4f4;
+}
+
+/* 共用容器：控制桌機版最大寬度 */
+.container {
+  width: min(100% - 40px, 1000px);
+  margin: 0 auto;
+}
+
+/* Header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.92);
+  border-bottom: 1px solid #dddddd;
+  backdrop-filter: blur(12px);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+
+.logo {
+  color: #111111;
+  font-weight: 700;
+  text-decoration: none;
+  letter-spacing: 0.04em;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #555555;
+  font-size: 14px;
+  text-decoration: none;
+  overflow: hidden;
+  padding: 4px 0;
+}
+
+.nav-number {
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.nav-title {
+  display: inline-block;
+  max-width: 0;
+  opacity: 0;
+  transform: translateX(14px);
+  white-space: nowrap;
+  color: #111111;
+  font-size: 14px;
+  transition: max-width 0.25s ease, opacity 0.25s ease, transform 0.25s ease;
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+  color: #111111;
+}
+
+.nav-link:hover .nav-title,
+.nav-link:focus-visible .nav-title {
+  max-width: 260px;
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Hero */
+.hero {
+  padding: 96px 0 72px;
+  background: #111111;
+  color: #ffffff;
+}
+
+.eyebrow {
+  margin: 0 0 16px;
+  color: #bdbdbd;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  max-width: 850px;
+  margin: 0;
+  font-size: clamp(24px, 5vw, 48px);
+  line-height: 1.18;
+  font-weight: 700;
+}
+
+.hero-text {
+  max-width: 720px;
+  margin-top: 28px;
+  color: #d8d8d8;
+  font-size: 18px;
+}
+
+/* Section */
+.section {
+  padding: 28px 0;
+}
+
+.card {
+  position: relative;
+  padding: 40px;
+  background: #ffffff;
+  border: 1px solid #dedede;
+  border-radius: 8px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.08);
+}
+
+.section-number {
+  display: inline-block;
+  margin-bottom: 16px;
+  color: #777777;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+h2 {
+  margin: 0 0 28px;
+  color: #111111;
+  font-size: 28px;
+  line-height: 1.35;
+}
+
+.career-subheading {
+  margin: 28px 0 12px;
+  color: #111111;
+  font-size: 20px;
+  line-height: 1.35;
+  font-weight: 700;
+}
+
+p {
+  margin: 0 0 16px;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+ul {
+  margin: 16px 0 20px;
+  padding-left: 22px;
+}
+
+.learning-list{
+  margin-top: 28px;
+}
+
+.projects-heading {
+  margin: 48px 0 16px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.projects-list {
+  margin-top: 20px;
+  padding-left: 0;
+  list-style: none;
+}
+
+.projects-list li:last-child {
+  margin-bottom: 0;
+}
+
+.projects-list a {
+  color: #111111;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.projects-list a:hover {
+  color: #0066cc;
+  transform: translateX(3px);
+}
+
+.projects-list li::before {
+  content: "•";
+  color: #0066cc;
+  display: inline-block;
+  width: 16px;
+  margin-right: 8px;
+  font-size: 18px;
+  vertical-align: middle;
+}
+
+.projects-list li span {
+  color: #555555;
+}
+
+.schedule-list {
+  margin-top: 28px;
+  padding-left: 22px;
+  list-style: disc;
+}
+
+.schedule-list li:last-child {
+  margin-bottom: 0;
+}
+
+.schedule-list {
+  padding-top: 16px;
+}
+
+li {
+  margin-bottom: 8px;
+}
+
+/* Footer */
+.footer {
+  padding: 40px 0;
+  color: #777777;
+  text-align: center;
+}
+
+/* 手機版調整 */
+@media (max-width: 720px) {
+  .container {
+    width: min(100% - 28px, 1000px);
+  }
+
+  .header-inner {
+    height: auto;
+    padding: 16px 0;
+    align-items: flex-start;
+    gap: 12px;
+    flex-direction: column;
+  }
+
+  .nav {
+    flex-wrap: wrap;
+    gap: 10px 16px;
+  }
+
+  .hero {
+    padding: 72px 0 56px;
+  }
+
+  .hero-text {
+    font-size: 16px;
+  }
+
+  .section {
+    padding: 18px 0;
+  }
+
+  .card {
+    padding: 28px 22px;
+  }
+
+  h2 {
+    font-size: 24px;
+  }
+}
